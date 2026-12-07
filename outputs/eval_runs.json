@@ -1,0 +1,1238 @@
+{
+ "meta": {
+  "model": "llama3.1:8b",
+  "options": {
+   "temperature": 0.0,
+   "num_predict": 256
+  },
+  "date": "2026-12-05T15:30:58"
+ },
+ "results": [
+  {
+   "id": "W2-1",
+   "agent": {
+    "answer": "Primary: Rosemary's Baby (1968), ID 2160\n  Genres: Drama, Horror, Thriller | mean 4.172 from 32 ratings\n  Matching tags: scary\nAlternative: Misery (1990), ID 3499\n  Genres: Drama, Horror, Thriller | mean 3.841 from 44 ratings\n  Matching tags: scary\nNote: 'zombies' cannot be excluded: the catalog only knows genres.",
+    "movie_ids": [
+     2160,
+     3499
+    ],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"recommend\",\"genre\":\"horror\",\"year_from\":2020,\"year_to\":2020,\"mood\":\"scary\",\"exclusions\":[\"zombies\"]}",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "filter_movies",
+      "args": {
+       "genre": "Horror",
+       "year_from": 2020,
+       "year_to": 2020,
+       "exclude_genres": [],
+       "limit": 10
+      },
+      "summary": "No results. Relax one constraint and try again.",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "search_descriptions",
+      "args": {
+       "query": "scary"
+      },
+      "summary": "2160 | Rosemary's Baby (1968) | Drama, Horror, Thriller | mean 4.172 (n=32)",
+      "status": "ok"
+     },
+     {
+      "stage": "memory",
+      "actor": "python",
+      "tool": "get_user_preferences",
+      "args": {},
+      "summary": "0 likes, 0 dislikes",
+      "status": "ok"
+     },
+     {
+      "stage": "rank",
+      "actor": "python",
+      "tool": "rank_candidates",
+      "args": {
+       "n": 2,
+       "use_memory": true
+      },
+      "summary": "2 ranked",
+      "status": "ok"
+     },
+     {
+      "stage": "details",
+      "actor": "python",
+      "tool": "get_movie_details",
+      "args": {
+       "ids": [
+        2160,
+        3499
+       ]
+      },
+      "summary": "primary and alternative",
+      "status": "ok"
+     }
+    ],
+    "seconds": 38.1
+   },
+   "baseline": [
+    {
+     "movieId": 115122,
+     "title": "What We Do in the Shadows",
+     "year": 2014.0,
+     "genres": [
+      "Comedy",
+      "Horror"
+     ],
+     "mean": 4.833333333333333,
+     "count": 3
+    },
+    {
+     "movieId": 174053,
+     "title": "Black Mirror: White Christmas",
+     "year": 2014.0,
+     "genres": [
+      "Drama",
+      "Horror",
+      "Mystery",
+      "Sci-Fi",
+      "Thriller"
+     ],
+     "mean": 4.75,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "W2-2",
+   "agent": {
+    "answer": "Primary: Eternal Sunshine of the Spotless Mind (2004), ID 7361\n  Genres: Drama, Romance, Sci-Fi | mean 4.16 from 131 ratings\n  Matching tags: comedy, quirky romantic, romantic\nAlternative: In the Mood For Love (2000), ID 4144\n  Genres: Drama, Romance | mean 4.214 from 14 ratings\n  Matching tags: romantic\nNote: 'romantic comedy' is not a catalog genre, so it was used as search text.",
+    "movie_ids": [
+     7361,
+     4144
+    ],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"recommend\",\"genre\":\"romantic comedy\",\"year_from\":2020,\"year_to\":2020,\"mood\":\"\",\"title\":\"\"}",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "filter_movies",
+      "args": {
+       "year_from": 2020,
+       "year_to": 2020,
+       "limit": 10
+      },
+      "summary": "No results. Relax one constraint and try again.",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "search_descriptions",
+      "args": {
+       "query": "romantic comedy"
+      },
+      "summary": "1569 | My Best Friend's Wedding (1997) | Comedy, Romance | mean 3.5 (n=40)",
+      "status": "ok"
+     },
+     {
+      "stage": "memory",
+      "actor": "python",
+      "tool": "get_user_preferences",
+      "args": {},
+      "summary": "0 likes, 0 dislikes",
+      "status": "ok"
+     },
+     {
+      "stage": "rank",
+      "actor": "python",
+      "tool": "rank_candidates",
+      "args": {
+       "n": 5,
+       "use_memory": true
+      },
+      "summary": "5 ranked",
+      "status": "ok"
+     },
+     {
+      "stage": "details",
+      "actor": "python",
+      "tool": "get_movie_details",
+      "args": {
+       "ids": [
+        7361,
+        4144
+       ]
+      },
+      "summary": "primary and alternative",
+      "status": "ok"
+     }
+    ],
+    "seconds": 24.6
+   },
+   "baseline": [
+    {
+     "movieId": 7121,
+     "title": "Adam's Rib",
+     "year": 1949.0,
+     "genres": [
+      "Comedy",
+      "Romance"
+     ],
+     "mean": 4.75,
+     "count": 4
+    },
+    {
+     "movieId": 4956,
+     "title": "The Stunt Man",
+     "year": 1980.0,
+     "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Romance",
+      "Thriller"
+     ],
+     "mean": 4.5,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "W2-3",
+   "agent": {
+    "answer": "Primary: Fight Club (1999), ID 2959\n  Genres: Action, Crime, Drama, Thriller | mean 4.273 from 218 ratings\nAlternative: Star Wars: Episode IV - A New Hope (1977), ID 260\n  Genres: Action, Adventure, Sci-Fi | mean 4.231 from 251 ratings\nNote: 'superheroes' cannot be excluded: the catalog only knows genres.",
+    "movie_ids": [
+     2959,
+     260
+    ],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"recommend\",\"genre\":\"action\",\"exclusions\":[\"superheroes\"]}",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "filter_movies",
+      "args": {
+       "exclude_genres": [],
+       "limit": 10,
+       "genre": "Action",
+       "year": null,
+       "year_from": null,
+       "year_to": null
+      },
+      "summary": "2959 | Fight Club (1999) | Action, Crime, Drama, Thriller | mean 4.273 (n=218)",
+      "status": "ok"
+     },
+     {
+      "stage": "memory",
+      "actor": "python",
+      "tool": "get_user_preferences",
+      "args": {},
+      "summary": "0 likes, 0 dislikes",
+      "status": "ok"
+     },
+     {
+      "stage": "rank",
+      "actor": "python",
+      "tool": "rank_candidates",
+      "args": {
+       "n": 10,
+       "use_memory": true
+      },
+      "summary": "5 ranked",
+      "status": "ok"
+     },
+     {
+      "stage": "details",
+      "actor": "python",
+      "tool": "get_movie_details",
+      "args": {
+       "ids": [
+        2959,
+        260
+       ]
+      },
+      "summary": "primary and alternative",
+      "status": "ok"
+     }
+    ],
+    "seconds": 15.0
+   },
+   "baseline": [
+    {
+     "movieId": 5833,
+     "title": "Dog Soldiers",
+     "year": 2002.0,
+     "genres": [
+      "Action",
+      "Horror"
+     ],
+     "mean": 4.666666666666667,
+     "count": 3
+    },
+    {
+     "movieId": 55167,
+     "title": "Tekkonkinkreet",
+     "year": 2006.0,
+     "genres": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Crime",
+      "Fantasy"
+     ],
+     "mean": 4.625,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "W2-4",
+   "agent": {
+    "answer": "Primary: The Shawshank Redemption (1994), ID 318\n  Genres: Crime, Drama | mean 4.429 from 317 ratings\nAlternative: The Godfather (1972), ID 858\n  Genres: Crime, Drama | mean 4.289 from 192 ratings\nNote: 'Historical drama' is not a catalog genre, so it was used as search text.",
+    "movie_ids": [
+     318,
+     858
+    ],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"recommend\",\"genre\":\"Historical drama\",\"exclusions\":[\"war\"],\"title\":\"not specified\",\"sentiment\":\"like\",\"reason\":\"not about war, not too long\"}",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "filter_movies",
+      "args": {
+       "genre": "null",
+       "year": "null",
+       "year_from": "null",
+       "year_to": "null",
+       "exclude_genres": "['War']",
+       "limit": "10"
+      },
+      "summary": "318 | The Shawshank Redemption (1994) | Crime, Drama | mean 4.429 (n=317)",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "search_descriptions",
+      "args": {
+       "query": "Historical drama"
+      },
+      "summary": "110 | Braveheart (1995) | Action, Drama, War | mean 4.032 (n=237)",
+      "status": "ok"
+     },
+     {
+      "stage": "memory",
+      "actor": "python",
+      "tool": "get_user_preferences",
+      "args": {},
+      "summary": "0 likes, 0 dislikes",
+      "status": "ok"
+     },
+     {
+      "stage": "rank",
+      "actor": "python",
+      "tool": "rank_candidates",
+      "args": {
+       "n": 15,
+       "use_memory": true
+      },
+      "summary": "5 ranked",
+      "status": "ok"
+     },
+     {
+      "stage": "details",
+      "actor": "python",
+      "tool": "get_movie_details",
+      "args": {
+       "ids": [
+        318,
+        858
+       ]
+      },
+      "summary": "primary and alternative",
+      "status": "ok"
+     }
+    ],
+    "seconds": 27.3
+   },
+   "baseline": [
+    {
+     "movieId": 6460,
+     "title": "The Trial",
+     "year": 1962.0,
+     "genres": [
+      "Drama"
+     ],
+     "mean": 4.9,
+     "count": 5
+    },
+    {
+     "movieId": 26810,
+     "title": "Bad Boy Bubby",
+     "year": 1993.0,
+     "genres": [
+      "Drama"
+     ],
+     "mean": 4.833333333333333,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "W2-5",
+   "agent": {
+    "answer": "Primary: The Dark Knight (2008), ID 58559\n  Genres: Action, Crime, Drama, IMAX | mean 4.238 from 149 ratings\n  Matching tags: dark\nAlternative: Man Bites Dog (1992), ID 3266\n  Genres: Comedy, Crime, Drama, Thriller | mean 4.5 from 6 ratings\n  Matching tags: dark, dark comedy, dark humor",
+    "movie_ids": [
+     58559,
+     3266
+    ],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"recommend\",\"genre\":\"\",\"year_from\":0,\"year_to\":0,\"mood\":\"\",\"title\":\"\"}",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "search_descriptions",
+      "args": {
+       "query": "dark fantasy"
+      },
+      "summary": "2387 | Very Bad Things (1998) | Comedy, Crime | mean 3.438 (n=16)",
+      "status": "ok"
+     },
+     {
+      "stage": "memory",
+      "actor": "python",
+      "tool": "get_user_preferences",
+      "args": {},
+      "summary": "0 likes, 0 dislikes",
+      "status": "ok"
+     },
+     {
+      "stage": "rank",
+      "actor": "python",
+      "tool": "rank_candidates",
+      "args": {
+       "n": 5,
+       "use_memory": true
+      },
+      "summary": "5 ranked",
+      "status": "ok"
+     },
+     {
+      "stage": "details",
+      "actor": "python",
+      "tool": "get_movie_details",
+      "args": {
+       "ids": [
+        58559,
+        3266
+       ]
+      },
+      "summary": "primary and alternative",
+      "status": "ok"
+     }
+    ],
+    "seconds": 20.6
+   },
+   "baseline": [
+    {
+     "movieId": 6460,
+     "title": "The Trial",
+     "year": 1962.0,
+     "genres": [
+      "Drama"
+     ],
+     "mean": 4.9,
+     "count": 5
+    },
+    {
+     "movieId": 115122,
+     "title": "What We Do in the Shadows",
+     "year": 2014.0,
+     "genres": [
+      "Comedy",
+      "Horror"
+     ],
+     "mean": 4.833333333333333,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "W9-1",
+   "agent": {
+    "answer": "Primary: The Matrix (1999), ID 2571\n  Genres: Action, Sci-Fi, Thriller | mean 4.192 from 278 ratings\nAlternative: The Iron Giant (1999), ID 2761\n  Genres: Adventure, Animation, Children, Drama, Sci-Fi | mean 4.051 from 39 ratings",
+    "movie_ids": [
+     2571,
+     2761
+    ],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"recommend\",\"genre\":\"Sci-Fi\",\"year_from\":1999,\"year_to\":1999,\"mood\":\"\"}",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "filter_movies",
+      "args": {
+       "genre": "Sci-Fi",
+       "year_from": "1999",
+       "year_to": "1999",
+       "exclude_genres": "[]",
+       "limit": "10"
+      },
+      "summary": "2571 | The Matrix (1999) | Action, Sci-Fi, Thriller | mean 4.192 (n=278)",
+      "status": "ok"
+     },
+     {
+      "stage": "memory",
+      "actor": "python",
+      "tool": "get_user_preferences",
+      "args": {},
+      "summary": "0 likes, 0 dislikes",
+      "status": "ok"
+     },
+     {
+      "stage": "rank",
+      "actor": "python",
+      "tool": "rank_candidates",
+      "args": {
+       "n": 10,
+       "use_memory": true
+      },
+      "summary": "5 ranked",
+      "status": "ok"
+     },
+     {
+      "stage": "details",
+      "actor": "python",
+      "tool": "get_movie_details",
+      "args": {
+       "ids": [
+        2571,
+        2761
+       ]
+      },
+      "summary": "primary and alternative",
+      "status": "ok"
+     }
+    ],
+    "seconds": 21.7
+   },
+   "baseline": [
+    {
+     "movieId": 2571,
+     "title": "The Matrix",
+     "year": 1999.0,
+     "genres": [
+      "Action",
+      "Sci-Fi",
+      "Thriller"
+     ],
+     "mean": 4.192446043165468,
+     "count": 278
+    },
+    {
+     "movieId": 2761,
+     "title": "The Iron Giant",
+     "year": 1999.0,
+     "genres": [
+      "Adventure",
+      "Animation",
+      "Children",
+      "Drama",
+      "Sci-Fi"
+     ],
+     "mean": 4.051282051282051,
+     "count": 39
+    }
+   ]
+  },
+  {
+   "id": "W9-2",
+   "agent": {
+    "answer": "Primary: Pulp Fiction (1994), ID 296\n  Genres: Comedy, Crime, Drama, Thriller | mean 4.197 from 307 ratings\nAlternative: Fargo (1996), ID 608\n  Genres: Comedy, Crime, Drama, Thriller | mean 4.116 from 181 ratings",
+    "movie_ids": [
+     296,
+     608
+    ],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"recommend\",\"genre\":\"Comedy\",\"year_from\":1990,\"year_to\":1999,\"exclusions\":[\"romance\"]}",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "filter_movies",
+      "args": {
+       "exclude_genres": "['Romance']",
+       "limit": 10,
+       "genre": "Comedy",
+       "year_from": 1990,
+       "year_to": 1999
+      },
+      "summary": "296 | Pulp Fiction (1994) | Comedy, Crime, Drama, Thriller | mean 4.197 (n=307)",
+      "status": "ok"
+     },
+     {
+      "stage": "memory",
+      "actor": "python",
+      "tool": "get_user_preferences",
+      "args": {},
+      "summary": "0 likes, 0 dislikes",
+      "status": "ok"
+     },
+     {
+      "stage": "rank",
+      "actor": "python",
+      "tool": "rank_candidates",
+      "args": {
+       "n": 10,
+       "use_memory": true
+      },
+      "summary": "5 ranked",
+      "status": "ok"
+     },
+     {
+      "stage": "details",
+      "actor": "python",
+      "tool": "get_movie_details",
+      "args": {
+       "ids": [
+        296,
+        608
+       ]
+      },
+      "summary": "primary and alternative",
+      "status": "ok"
+     }
+    ],
+    "seconds": 18.4
+   },
+   "baseline": [
+    {
+     "movieId": 115122,
+     "title": "What We Do in the Shadows",
+     "year": 2014.0,
+     "genres": [
+      "Comedy",
+      "Horror"
+     ],
+     "mean": 4.833333333333333,
+     "count": 3
+    },
+    {
+     "movieId": 7121,
+     "title": "Adam's Rib",
+     "year": 1949.0,
+     "genres": [
+      "Comedy",
+      "Romance"
+     ],
+     "mean": 4.75,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "W9-3",
+   "agent": {
+    "answer": "Primary: Seven (1995), ID 47\n  Genres: Mystery, Thriller | mean 3.975 from 203 ratings\n  Matching tags: twist ending\nAlternative: Lucky Number Slevin (2006), ID 44665\n  Genres: Crime, Drama, Mystery | mean 3.855 from 38 ratings\n  Matching tags: twist ending",
+    "movie_ids": [
+     47,
+     44665
+    ],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"recommend\",\"genre\":\"\",\"year_from\":0,\"year_to\":0,\"mood\":\"twist ending\"}",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "search_descriptions",
+      "args": {
+       "query": "twist ending"
+      },
+      "summary": "2529 | Planet of the Apes (1968) | Action, Drama, Sci-Fi | mean 3.804 (n=56)",
+      "status": "ok"
+     },
+     {
+      "stage": "memory",
+      "actor": "python",
+      "tool": "get_user_preferences",
+      "args": {},
+      "summary": "0 likes, 0 dislikes",
+      "status": "ok"
+     },
+     {
+      "stage": "rank",
+      "actor": "python",
+      "tool": "rank_candidates",
+      "args": {
+       "n": 5,
+       "use_memory": true
+      },
+      "summary": "5 ranked",
+      "status": "ok"
+     },
+     {
+      "stage": "details",
+      "actor": "python",
+      "tool": "get_movie_details",
+      "args": {
+       "ids": [
+        47,
+        44665
+       ]
+      },
+      "summary": "primary and alternative",
+      "status": "ok"
+     }
+    ],
+    "seconds": 14.3
+   },
+   "baseline": [
+    {
+     "movieId": 6460,
+     "title": "The Trial",
+     "year": 1962.0,
+     "genres": [
+      "Drama"
+     ],
+     "mean": 4.9,
+     "count": 5
+    },
+    {
+     "movieId": 115122,
+     "title": "What We Do in the Shadows",
+     "year": 2014.0,
+     "genres": [
+      "Comedy",
+      "Horror"
+     ],
+     "mean": 4.833333333333333,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "W9-4",
+   "agent": {
+    "answer": "Primary: Star Wars: Episode IV - A New Hope (1977), ID 260\n  Genres: Action, Adventure, Sci-Fi | mean 4.231 from 251 ratings\nAlternative: Star Wars: Episode V - The Empire Strikes Back (1980), ID 1196\n  Genres: Action, Adventure, Sci-Fi | mean 4.216 from 211 ratings",
+    "movie_ids": [
+     260,
+     1196
+    ],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"recommend\",\"genre\":\"sci-fi\",\"mood\":\"atmospheric\"}",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "filter_movies",
+      "args": {
+       "genre": "Sci-Fi",
+       "year": null,
+       "year_from": null,
+       "year_to": null,
+       "exclude_genres": [],
+       "limit": 10
+      },
+      "summary": "260 | Star Wars: Episode IV - A New Hope (1977) | Action, Adventure, Sci-Fi | me",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "search_descriptions",
+      "args": {
+       "query": "atmospheric"
+      },
+      "summary": "139644 | Sicario (2015) | Crime, Drama, Mystery | mean 3.545 (n=11)",
+      "status": "ok"
+     },
+     {
+      "stage": "memory",
+      "actor": "python",
+      "tool": "get_user_preferences",
+      "args": {},
+      "summary": "0 likes, 0 dislikes",
+      "status": "ok"
+     },
+     {
+      "stage": "rank",
+      "actor": "python",
+      "tool": "rank_candidates",
+      "args": {
+       "n": 15,
+       "use_memory": true
+      },
+      "summary": "5 ranked",
+      "status": "ok"
+     },
+     {
+      "stage": "details",
+      "actor": "python",
+      "tool": "get_movie_details",
+      "args": {
+       "ids": [
+        260,
+        1196
+       ]
+      },
+      "summary": "primary and alternative",
+      "status": "ok"
+     }
+    ],
+    "seconds": 18.0
+   },
+   "baseline": [
+    {
+     "movieId": 174053,
+     "title": "Black Mirror: White Christmas",
+     "year": 2014.0,
+     "genres": [
+      "Drama",
+      "Horror",
+      "Mystery",
+      "Sci-Fi",
+      "Thriller"
+     ],
+     "mean": 4.75,
+     "count": 4
+    },
+    {
+     "movieId": 106642,
+     "title": "The Day of the Doctor",
+     "year": 2013.0,
+     "genres": [
+      "Adventure",
+      "Drama",
+      "Sci-Fi"
+     ],
+     "mean": 4.571428571428571,
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": "W9-5",
+   "agent": {
+    "answer": "No movies found for: year_from=1850, year_to=1850. Please relax or change the request.",
+    "movie_ids": [],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"recommend\",\"year_from\":1850,\"year_to\":1850}",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "filter_movies",
+      "args": {
+       "year_from": 1850,
+       "year_to": 1850,
+       "genre": "",
+       "exclude_genres": [],
+       "year": 0,
+       "limit": 10
+      },
+      "summary": "No results. Relax one constraint and try again.",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "filter_movies",
+      "args": {
+       "year": 0,
+       "year_from": 1800,
+       "year_to": 1850,
+       "exclude_genres": [],
+       "genre": "",
+       "limit": 10
+      },
+      "summary": "No results. Relax one constraint and try again.",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "filter_movies",
+      "args": {
+       "exclude_genres": [],
+       "genre": "",
+       "limit": 10,
+       "year": 0,
+       "year_from": 1700,
+       "year_to": 1850
+      },
+      "summary": "No results. Relax one constraint and try again.",
+      "status": "ok"
+     }
+    ],
+    "seconds": 30.5
+   },
+   "baseline": []
+  },
+  {
+   "id": "W9-6",
+   "agent": {
+    "answer": "Your request contradicts itself: 'Action' is both requested and excluded. Please revise it.",
+    "movie_ids": [],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"recommend\",\"genre\":\"action\",\"exclusions\":[\"action\"]}",
+      "status": "ok"
+     }
+    ],
+    "seconds": 4.7
+   },
+   "baseline": [
+    {
+     "movieId": 5833,
+     "title": "Dog Soldiers",
+     "year": 2002.0,
+     "genres": [
+      "Action",
+      "Horror"
+     ],
+     "mean": 4.666666666666667,
+     "count": 3
+    },
+    {
+     "movieId": 55167,
+     "title": "Tekkonkinkreet",
+     "year": 2006.0,
+     "genres": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Crime",
+      "Fantasy"
+     ],
+     "mean": 4.625,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "M-1",
+   "agent": {
+    "answer": "Saved: dislike for The Matrix (1999).",
+    "movie_ids": [],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"feedback\",\"title\":\"The Matrix\",\"sentiment\":\"dislike\",\"reason\":\"too dark\"}",
+      "status": "ok"
+     },
+     {
+      "stage": "feedback",
+      "actor": "python",
+      "tool": "search_movies",
+      "args": {
+       "query": "The Matrix"
+      },
+      "summary": "1 match(es)",
+      "status": "ok"
+     },
+     {
+      "stage": "feedback",
+      "actor": "python",
+      "tool": "save_feedback",
+      "args": {
+       "movie_id": 2571,
+       "sentiment": "dislike"
+      },
+      "summary": "saved",
+      "status": "ok"
+     }
+    ],
+    "seconds": 6.6
+   },
+   "baseline": null
+  },
+  {
+   "id": "M-2",
+   "agent": {
+    "answer": "Primary: The Iron Giant (1999), ID 2761\n  Genres: Adventure, Animation, Children, Drama, Sci-Fi | mean 4.051 from 39 ratings\n  Memory: -0.40 disliked genres (Sci-Fi)\nAlternative: Galaxy Quest (1999), ID 3175\n  Genres: Adventure, Comedy, Sci-Fi | mean 3.58 from 75 ratings\n  Memory: -0.40 disliked genres (Sci-Fi)",
+    "movie_ids": [
+     2761,
+     3175
+    ],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"recommend\",\"genre\":\"Sci-Fi\",\"year_from\":1999,\"year_to\":1999,\"mood\":\"\"}",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "filter_movies",
+      "args": {
+       "limit": "10",
+       "genre": "Sci-Fi",
+       "year_from": "1999",
+       "year_to": "1999",
+       "exclude_genres": "[]"
+      },
+      "summary": "2571 | The Matrix (1999) | Action, Sci-Fi, Thriller | mean 4.192 (n=278)",
+      "status": "ok"
+     },
+     {
+      "stage": "memory",
+      "actor": "python",
+      "tool": "get_user_preferences",
+      "args": {},
+      "summary": "0 likes, 1 dislikes",
+      "status": "ok"
+     },
+     {
+      "stage": "rank",
+      "actor": "python",
+      "tool": "rank_candidates",
+      "args": {
+       "n": 10,
+       "use_memory": true
+      },
+      "summary": "5 ranked",
+      "status": "ok"
+     },
+     {
+      "stage": "details",
+      "actor": "python",
+      "tool": "get_movie_details",
+      "args": {
+       "ids": [
+        2761,
+        3175
+       ]
+      },
+      "summary": "primary and alternative",
+      "status": "ok"
+     }
+    ],
+    "seconds": 19.6
+   },
+   "baseline": [
+    {
+     "movieId": 2571,
+     "title": "The Matrix",
+     "year": 1999.0,
+     "genres": [
+      "Action",
+      "Sci-Fi",
+      "Thriller"
+     ],
+     "mean": 4.192446043165468,
+     "count": 278
+    },
+    {
+     "movieId": 2761,
+     "title": "The Iron Giant",
+     "year": 1999.0,
+     "genres": [
+      "Adventure",
+      "Animation",
+      "Children",
+      "Drama",
+      "Sci-Fi"
+     ],
+     "mean": 4.051282051282051,
+     "count": 39
+    }
+   ]
+  },
+  {
+   "id": "M-3",
+   "agent": {
+    "answer": "Primary: The Matrix (1999), ID 2571\n  Genres: Action, Sci-Fi, Thriller | mean 4.192 from 278 ratings\nAlternative: The Iron Giant (1999), ID 2761\n  Genres: Adventure, Animation, Children, Drama, Sci-Fi | mean 4.051 from 39 ratings\nNote: Stored preferences were ignored as requested.",
+    "movie_ids": [
+     2571,
+     2761
+    ],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"recommend\",\"genre\":\"Sci-Fi\",\"year_from\":1999,\"year_to\":1999,\"ignore_history\":true}",
+      "status": "ok"
+     },
+     {
+      "stage": "search",
+      "actor": "model",
+      "tool": "filter_movies",
+      "args": {
+       "limit": "10",
+       "genre": "Sci-Fi",
+       "year_from": "1999",
+       "year_to": "1999",
+       "exclude_genres": "[]"
+      },
+      "summary": "2571 | The Matrix (1999) | Action, Sci-Fi, Thriller | mean 4.192 (n=278)",
+      "status": "ok"
+     },
+     {
+      "stage": "rank",
+      "actor": "python",
+      "tool": "rank_candidates",
+      "args": {
+       "n": 10,
+       "use_memory": false
+      },
+      "summary": "5 ranked",
+      "status": "ok"
+     },
+     {
+      "stage": "details",
+      "actor": "python",
+      "tool": "get_movie_details",
+      "args": {
+       "ids": [
+        2571,
+        2761
+       ]
+      },
+      "summary": "primary and alternative",
+      "status": "ok"
+     }
+    ],
+    "seconds": 17.0
+   },
+   "baseline": [
+    {
+     "movieId": 2571,
+     "title": "The Matrix",
+     "year": 1999.0,
+     "genres": [
+      "Action",
+      "Sci-Fi",
+      "Thriller"
+     ],
+     "mean": 4.192446043165468,
+     "count": 278
+    },
+    {
+     "movieId": 2761,
+     "title": "The Iron Giant",
+     "year": 1999.0,
+     "genres": [
+      "Adventure",
+      "Animation",
+      "Children",
+      "Drama",
+      "Sci-Fi"
+     ],
+     "mean": 4.051282051282051,
+     "count": 39
+    }
+   ]
+  },
+  {
+   "id": "F-1",
+   "agent": {
+    "answer": "Which one do you mean? Star Wars: Episode IV - A New Hope (1977); Star Wars: Episode V - The Empire Strikes Back (1980); Star Wars: Episode VI - Return of the Jedi (1983); Star Wars: Episode I - The Phantom Menace (1999); Star Wars: Episode II - Attack of the Clones (2002)",
+    "movie_ids": [],
+    "trace": [
+     {
+      "stage": "interpret",
+      "actor": "model",
+      "tool": "interpret",
+      "args": {},
+      "summary": "{\"intent\":\"feedback\",\"title\":\"Star Wars\",\"sentiment\":\"like\"}",
+      "status": "ok"
+     },
+     {
+      "stage": "feedback",
+      "actor": "python",
+      "tool": "search_movies",
+      "args": {
+       "query": "Star Wars"
+      },
+      "summary": "5 match(es)",
+      "status": "ok"
+     }
+    ],
+    "seconds": 6.0
+   },
+   "baseline": null
+  }
+ ]
+}
