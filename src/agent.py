@@ -19,12 +19,16 @@ from src.memory import get_user_preferences, save_feedback
 from src.retrieval import search_descriptions
 from src.tools import filter_movies, get_movie_details, rank_candidates, search_movies
 
+# Settings for the agent's search stage. The model can call these tools, but Python controls the order.
 MODEL = "llama3.1:8b"
-OPTIONS = {"temperature": 0.0, "num_predict": 256}   # hard cap on tokens per model call
-MAX_SEARCH_STEPS = 3   # model turns in the search stage (a new turn only starts if nothing was found)
-MAX_CALLS_PER_TURN = 2  # extra tool calls in one model message are ignored
-SEARCH_TOOLS = {"filter_movies": filter_movies, "search_descriptions": search_descriptions}
+OPTIONS = {"temperature": 0.0, "num_predict": 256}   # no randomness, hard cap on tokens per model call
+MAX_SEARCH_STEPS = 3   # max model turns in the search stage (a new turn only starts if nothing was found)
+MAX_CALLS_PER_TURN = 2  # if one model message contains more than 2 tool calls, the rest are ignored
+SEARCH_TOOLS = {"filter_movies": filter_movies, "search_descriptions": search_descriptions} # tools the model can call in the search stage
 
+# Turn the user's free text request into structured fields of `MovieRequest`.
+# Model sees the raw text and produces a JSON object
+# Used in `run_agent`, the first stage of the agent
 INTERPRET_PROMPT = (
     "You extract a movie request as JSON. Extract only what the user explicitly says. Do not guess. "
     "intent: 'feedback' if the user says they liked or disliked a specific movie, otherwise 'recommend'. "
@@ -35,15 +39,19 @@ INTERPRET_PROMPT = (
     "title, sentiment, reason: only for feedback."
 )
 
+# Decide which search tool to call and with which arguments.
+# Model seens a structred short text built from the request fields by python.
+# Used in `collect_candidates`, the second stage of the agent.
 SEARCH_PROMPT = (
     "You find candidate movies for the request. Use filter_movies for genre, years and excluded genres, "
     "and search_descriptions (query = the mood text) for themes or styles. You may call both. "
     "Only pass the parameters you need. If a call returns nothing, relax one constraint and try again."
 )
 
-
+# Class for the structured output of the model's interpretation of the user's request.
 class MovieRequest(BaseModel):
     intent: Literal["recommend", "feedback"]
+    # Recommendation fields (only for intent == "recommend")
     genre: str | None = None
     year_from: int | None = None
     year_to: int | None = None
@@ -51,7 +59,8 @@ class MovieRequest(BaseModel):
     maximum_runtime: int | None = None
     exclusions: list[str] = []
     ignore_history: bool = False
-    title: str | None = None            # feedback only
+    # Feedback fields (only for intent == "feedback")
+    title: str | None = None            
     sentiment: Literal["like", "dislike"] | None = None
     reason: str | None = None
 
@@ -195,11 +204,11 @@ def build_answer(picks, details, evidence, notes):
 
 def run_agent(user_prompt, chat_fn=chat):
     """Stages: interpret -> (feedback | search -> memory -> rank -> details -> answer)."""
-    start, trace = time.perf_counter(), []
+    start, trace, args = time.perf_counter(), [], None
 
-    def result(answer, movie_ids=()):
-        return {"answer": answer, "movie_ids": list(movie_ids), "trace": trace,
-                "seconds": round(time.perf_counter() - start, 1)}
+    def result(answer, movie_ids=(), picks=(), notes=()):
+        return {"answer": answer, "movie_ids": list(movie_ids), "picks": list(picks), "notes": list(notes),
+                "constraints": args, "trace": trace, "seconds": round(time.perf_counter() - start, 1)}
 
     try:
         response = chat_fn(model=MODEL, format=MovieRequest.model_json_schema(), options=OPTIONS,
@@ -220,7 +229,7 @@ def run_agent(user_prompt, chat_fn=chat):
     found, evidence = collect_candidates(args, trace, chat_fn)
     if not found:
         wanted = ", ".join(f"{k}={v}" for k, v in args.items() if v) or "no constraints"
-        return result(f"No movies found for: {wanted}. Please relax or change the request.")
+        return result(f"No movies found for: {wanted}. Please relax or change the request.", notes=notes)
 
     use_memory = not req.ignore_history
     if use_memory:
@@ -233,10 +242,12 @@ def run_agent(user_prompt, chat_fn=chat):
     log(trace, "rank", "python", "rank_candidates", {"n": len(found), "use_memory": use_memory},
         f"{len(ranked)} ranked")
     if not ranked:
-        return result("All matching movies are already rated by you. Please try a different request.")
+        return result("All matching movies are already rated by you. Please try a different request.", notes=notes)
 
     picks = ranked[:2]
     details = [get_movie_details(m["movieId"]) for m in picks]
     log(trace, "details", "python", "get_movie_details", {"ids": [d["movieId"] for d in details]},
         "primary and alternative")
-    return result(build_answer(picks, details, evidence, notes), [d["movieId"] for d in details])
+    cards = [{**det, "tags": evidence.get(det["movieId"], []), "memory_note": rec["preference_note"],
+              "adjustment": rec["preference_adjustment"]} for rec, det in zip(picks, details)]
+    return result(build_answer(picks, details, evidence, notes), [d["movieId"] for d in details], cards, notes)
