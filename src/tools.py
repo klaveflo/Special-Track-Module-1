@@ -1,7 +1,11 @@
-"""Tool functions the agent can call.
+"""Tool functions the agent can call, plus the plain Python ranking rule.
 
 Convention: tools RAISE ValueError with a helpful message on bad input.
 The agent loop catches it and feeds the message back to the model as the observation.
+
+The docstrings are sent to the model as tool descriptions (Ollama builds the tool schema
+from them), so they are written for the model. In the final agent (src/agent.py) the model
+only sees filter_movies and search_descriptions; the other functions are called by Python.
 """
 
 import ast
@@ -11,12 +15,14 @@ from src.catalog import (
     normalize_genre,
     to_int,
     to_records,
-    MIN_RATINGS
+    MIN_RATINGS,
 )
 from src.memory import get_user_preferences
-from src.retrieval import search_descriptions  
+from src.retrieval import search_descriptions  # re-exported on purpose: notebooks 08 and 10 import it from here
 
 MAX_RESULTS = 10          # hard cap on rows returned to the model (keeps context small)
+
+# Ranking rule (a documented simple rule on purpose, see rank_movies)
 LIKE_BONUS = 0.30         # score added per genre shared with a liked movie
 DISLIKE_PENALTY = 0.40    # score subtracted per genre shared with a disliked movie
 MAX_ADJUSTMENT = 1.0      # preference adjustment is clipped to +/- this value
@@ -58,6 +64,7 @@ def _blank_to_none(value):
     return value
 
 
+# LLM tool in notebooks 05-07. In the final agent, Python calls it to resolve feedback titles.
 def search_movies(query: str, limit: int = 5) -> list[dict]:
     """Search the catalog for movies whose title contains the query text.
     Use this to find the movieId of a specific title the user mentions.
@@ -79,6 +86,7 @@ def search_movies(query: str, limit: int = 5) -> list[dict]:
     return to_records(matches, BASE_COLUMNS)
 
 
+# LLM tool, also in the final agent (search stage and Python fallback search).
 def filter_movies(
     genre: str = None,
     year: int = None,
@@ -105,7 +113,7 @@ def filter_movies(
     """
     limit = min(max(to_int(limit, "limit"), 1), MAX_RESULTS)
     genre, year, year_from, year_to = map(_blank_to_none, (genre, year, year_from, year_to))
-    df = catalog[catalog["count"] >= MIN_RATINGS]
+    df = catalog[catalog["count"] >= MIN_RATINGS]   # too few ratings make the score meaningless
 
     if year_from is not None or year_to is not None:
         year = None  # a range wins over an exact year (models often send both)
@@ -122,7 +130,7 @@ def filter_movies(
         df = df.loc[df["genres"].map(lambda gs: wanted in gs).astype(bool)]
 
     for g in _as_list(exclude_genres):
-        if _blank_to_none(g) is None:
+        if _blank_to_none(g) is None:            # e.g. [''] from the model
             continue
         banned = normalize_genre(g)
         df = df.loc[~df["genres"].map(lambda gs: banned in gs).astype(bool)]
@@ -159,11 +167,12 @@ def rank_movies(movie_ids: list[int], prefs: dict | None = None, top_n: int = 5)
     liked_genres = {g for m in likes for g in m.get("genres", [])}
     disliked_genres = {g for m in dislikes for g in m.get("genres", [])}
 
-    df = df[~df["movieId"].isin(seen_ids)]
+    df = df[~df["movieId"].isin(seen_ids)]          # never recommend a movie the user already rated
 
     ranked = []
     for rec in to_records(df, BASE_COLUMNS):
         genres = set(rec["genres"])
+        # One bonus or penalty per shared genre, so a movie with several liked genres moves further.
         got = sorted(genres & liked_genres)
         lost = sorted(genres & disliked_genres)
         bonus = LIKE_BONUS * len(got)
@@ -185,6 +194,7 @@ def rank_movies(movie_ids: list[int], prefs: dict | None = None, top_n: int = 5)
     return ranked[:top_n]
 
 
+# LLM tool in notebooks 05-07. The final agent calls rank_movies directly with the preferences it loaded.
 def rank_candidates(movie_ids: list[int], top_n: int = 5, use_memory: bool = True) -> list[dict]:
     """Rank candidate movies by adjusted rating score, optionally personalized with stored preferences.
     Call this after filter_movies or search_movies to pick the best candidates.
@@ -209,6 +219,7 @@ def rank_candidates(movie_ids: list[int], top_n: int = 5, use_memory: bool = Tru
     return rank_movies(movie_ids, prefs, top_n)
 
 
+# LLM tool in notebooks 05-07. In the final agent, Python calls it for the two picks.
 def get_movie_details(movie_id: int) -> dict:
     """Get the catalog record for one movie by its movieId.
     Returns only data the catalog has (title, year, genres, rating stats). Runtime and plot are

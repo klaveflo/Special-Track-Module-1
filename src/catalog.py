@@ -11,11 +11,11 @@ import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
-CATALOG_PATH = DATA_DIR / "cleaned_movie_data.csv"
+CATALOG_PATH = DATA_DIR / "cleaned_movie_data.csv"   # created by notebooks/03_movie_data.ipynb
 
 # How strongly a movie's score is pulled toward the global average.
 # A movie needs roughly this many ratings before its own mean counts as much
-# as the global mean. Tune it and document the value in your write-up.
+# as the global mean.
 PRIOR_STRENGTH = 10
 
 # Catalog entries with fewer ratings are never recommended or retrieved.
@@ -24,7 +24,7 @@ MIN_RATINGS = 3
 
 def _load_catalog() -> pd.DataFrame:
     df = pd.read_csv(CATALOG_PATH)
-    df["genres"] = df["genres"].apply(ast.literal_eval)
+    df["genres"] = df["genres"].apply(ast.literal_eval)   # the CSV stores lists as text: "['Action', 'Drama']"
 
     # Damped (Bayesian) mean: few ratings => score stays near the global mean.
     global_mean = (df["mean"] * df["count"]).sum() / df["count"].sum()
@@ -34,7 +34,7 @@ def _load_catalog() -> pd.DataFrame:
     return df
 
 
-catalog = _load_catalog()
+catalog = _load_catalog()   # loaded once at import; all modules share this DataFrame
 
 VALID_GENRES = sorted({g for genres in catalog["genres"] for g in genres})
 _GENRE_LOOKUP = {g.lower(): g for g in VALID_GENRES}

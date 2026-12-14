@@ -67,6 +67,7 @@ def build_corpus() -> pd.DataFrame:
 def _get_index():
     """Build the corpus and TF-IDF index once, on first use."""
     corpus = build_corpus()
+    # Bigrams keep phrases like 'twist ending' together; sublinear_tf dampens repeated words
     vectorizer = TfidfVectorizer(ngram_range=(1, 2), stop_words=STOP_WORDS, sublinear_tf=True)
     matrix = vectorizer.fit_transform(corpus["text"])
     return corpus, vectorizer, matrix
@@ -91,10 +92,10 @@ def search_descriptions(query: str) -> list[dict]:
         raise ValueError("query must not be empty.")
 
     corpus, vectorizer, matrix = _get_index()
-    clean_query = normalize_text(query)
+    clean_query = normalize_text(query)          # same normalization as the corpus, so 'Sci-Fi' matches 'scifi'
     sims = cosine_similarity(vectorizer.transform([clean_query]), matrix).ravel()
     order = np.lexsort((-corpus["score"].to_numpy(), -sims))   # similarity first, rating breaks ties
-    q_tokens = set(clean_query.split())
+    q_tokens = set(clean_query.split())          # used to show which tags and genres explain the match
 
     results = []
     for i in order[:MAX_RESULTS]:

@@ -1,3 +1,9 @@
+"""Local feedback memory: one JSON file with the test user's likes and dislikes.
+
+Each entry stores movieId, title, genres, an optional reason and a timestamp, and no personal data.
+rank_movies() in tools.py turns the stored genres into a ranking adjustment.
+"""
+
 import json
 import os
 import tempfile
@@ -16,6 +22,7 @@ def _default_preferences() -> dict:
 def _write_preferences(prefs: dict) -> None:
     """Atomic write: a crash mid-write can never leave a half-written file."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    # Write to a temporary file first, then swap it in with one os.replace call
     fd, tmp_path = tempfile.mkstemp(dir=DATA_DIR, suffix=".tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
@@ -67,6 +74,7 @@ def save_feedback(movie_id: int, sentiment: str, reason: str = None) -> dict:
     """
     clean_id = to_int(movie_id, "movie_id")
 
+    # Accept common verb forms, because small models rarely send exactly 'like' or 'dislike'
     s = str(sentiment).strip().lower()
     if s in ("like", "liked", "love", "loved"):
         bucket, label = "likes", "like"
@@ -76,7 +84,7 @@ def save_feedback(movie_id: int, sentiment: str, reason: str = None) -> dict:
         raise ValueError(f"Invalid sentiment {sentiment!r}. Must be 'like' or 'dislike'.")
 
     match = catalog[catalog["movieId"] == clean_id]
-    if match.empty:
+    if match.empty:                  # observed failure: the model saved feedback under invented IDs
         raise ValueError(f"Movie ID {clean_id} does not exist in the catalog.")
 
     row = match.iloc[0]
@@ -96,6 +104,16 @@ def save_feedback(movie_id: int, sentiment: str, reason: str = None) -> dict:
 
     _write_preferences(prefs)
     return {"status": "saved", "sentiment": label, "entry": entry}
+
+
+def remove_feedback(movie_id: int) -> dict:
+    """Remove one movie from the stored likes and dislikes. NOT exposed to the LLM (sidebar button)."""
+    clean_id = to_int(movie_id, "movie_id")
+    prefs = get_user_preferences()
+    prefs["likes"] = [m for m in prefs["likes"] if m["movieId"] != clean_id]
+    prefs["dislikes"] = [m for m in prefs["dislikes"] if m["movieId"] != clean_id]
+    _write_preferences(prefs)
+    return prefs
 
 
 def reset_preferences() -> dict:
