@@ -1,4 +1,4 @@
-"""Local movie recommendation agent: Streamlit app. Run from the project root with: streamlit run app.py
+"""Local movie recommendation agent: Streamlit app
 
 Streamlit reruns this whole script on every interaction. Therefore the last result lives in
 st.session_state, buttons use on_click callbacks, and slow one-time work is cached with st.cache_resource.
