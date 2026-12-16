@@ -68,7 +68,7 @@ Special-Track-Module-1
 |
 ├── agent_cycle.png           # Diagram of the agent cycle, used in notebook 04
 ├── weekly_plan.pdf           # Project specification with the weekly tasks
-├── presentation.pptx         # Final presentation
+├── presentation.pdf          # Final as PDF
 |
 └── requirements.txt          # Python dependencies with pinned versions
 ```
